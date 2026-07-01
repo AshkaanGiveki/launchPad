@@ -10,7 +10,12 @@ import { EmptyState } from '@/components/EmptyState'
 import styles from './DashboardPage.module.scss'
 
 export function DashboardPage() {
-  const { data: missions = [], isLoading } = useMissions()
+  const {
+    data: missions = [],
+    isError,
+    isLoading,
+    refetch,
+  } = useMissions()
   const upsert = useUpsertMission()
 
   const [filters, setFilters] = useState<FilterState>({ status: 'all', taskType: 'all' })
@@ -60,11 +65,51 @@ export function DashboardPage() {
       </div>
 
       {isLoading ? (
-        <div className={styles.loading}>
-          <div className={styles.skeleton} />
-          <div className={styles.skeleton} />
-          <div className={styles.skeleton} />
-        </div>
+        <section
+          className={styles.statePanel}
+          role="status"
+          aria-label="Mission list loading"
+          aria-busy="true"
+        >
+          <div className={styles.stateHeader}>
+            <span className={styles.stateKicker}>Loading missions</span>
+            <span className={styles.stateText}>Fetching the latest launch plan.</span>
+          </div>
+          <div className={styles.loadingGrid}>
+            <div className={styles.skeletonCard}>
+              <span className={styles.skeletonLine} data-width="short" />
+              <span className={styles.skeletonLine} />
+              <span className={styles.skeletonLine} data-width="medium" />
+            </div>
+            <div className={styles.skeletonCard}>
+              <span className={styles.skeletonLine} data-width="short" />
+              <span className={styles.skeletonLine} />
+              <span className={styles.skeletonLine} data-width="medium" />
+            </div>
+            <div className={styles.skeletonCard}>
+              <span className={styles.skeletonLine} data-width="short" />
+              <span className={styles.skeletonLine} />
+              <span className={styles.skeletonLine} data-width="medium" />
+            </div>
+          </div>
+        </section>
+      ) : isError ? (
+        <section className={styles.statePanel} role="alert" aria-labelledby="missions-error-title">
+          <div className={styles.errorBadge} aria-hidden="true">
+            !
+          </div>
+          <div className={styles.stateHeader}>
+            <h2 id="missions-error-title" className={styles.stateTitle}>
+              Missions could not load
+            </h2>
+            <p className={styles.stateText}>
+              Your saved missions are still on this device. Try loading the list again.
+            </p>
+          </div>
+          <button type="button" className={styles.secondaryButton} onClick={() => void refetch()}>
+            Retry
+          </button>
+        </section>
       ) : (
         <>
           {missions.length > 0 && (
@@ -78,9 +123,8 @@ export function DashboardPage() {
           {filtered.length === 0 ? (
             missions.length === 0 ? (
               <EmptyState
-                icon="🚀"
                 title="No missions yet"
-                description="Create your first mission to plan a Claude Code session."
+                description="Create a mission to capture the goal, model choice, workflow, and verification checklist before a session starts."
                 action={
                   <button type="button" className={styles.addButton} onClick={openAdd}>
                     + New Mission
@@ -89,9 +133,8 @@ export function DashboardPage() {
               />
             ) : (
               <EmptyState
-                icon="🔍"
                 title="No missions match"
-                description="Try adjusting the filters."
+                description="Widen the status or task-type filters to bring hidden missions back into view."
               />
             )
           ) : (
