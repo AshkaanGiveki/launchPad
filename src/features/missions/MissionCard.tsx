@@ -80,6 +80,7 @@ export function MissionCard({ mission, onEdit, onVerify }: MissionCardProps) {
               type="button"
               className={styles.verifyBtn}
               onClick={() => onVerify(mission)}
+              aria-label={`Mark ${mission.title} as verified`}
               title="Mark as verified"
             >
               ✓
