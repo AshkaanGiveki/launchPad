@@ -1,0 +1,37 @@
+# .codex/rules/project.rules
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Recursive deletion is not allowed. Use targeted file edits or ask the user."
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing changes requires explicit user approval."
+)
+
+prefix_rule(
+    pattern = ["npm", "install"],
+    decision = "prompt",
+    justification = "Adding dependencies requires approval."
+)
+
+prefix_rule(
+    pattern = ["pnpm", "add"],
+    decision = "prompt",
+    justification = "Adding dependencies requires approval."
+)
+
+prefix_rule(
+    pattern = ["pnpm", "install"],
+    decision = "prompt",
+    justification = "This repo uses npm and package-lock.json; changing package-manager state requires approval."
+)
+
+prefix_rule(
+    pattern = ["npm", "run", "e2e:ui"],
+    decision = "prompt",
+    justification = "The Playwright UI runner opens an interactive process and should only be launched when requested."
+)
