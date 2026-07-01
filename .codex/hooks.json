@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/Ashkan/launchPadMini/.codex/hooks/block_dangerous.mjs\"",
+            "commandWindows": "node \"D:/Ashkan/launchPadMini/.codex/hooks/block_dangerous.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Checking command safety"
+          }
+        ]
+      }
+    ]
+  }
+}
